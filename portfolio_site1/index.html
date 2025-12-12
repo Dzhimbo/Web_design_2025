@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алдар Джимбеев - Графический дизайнер</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <header>
+        <img src="./img/logo.svg" alt="Logo">
+        <nav>
+            <ul>
+                <li><a href="#Home">Главная</a></li>
+                <li><a href="#About_me">Обо мне</a></li>
+                <li><a href="#Portfolio">Портфолио</a></li>
+                <li><a href="#Contact_me">Связаться</a></li>
+            </ul>
+            
+        </nav>
+    </header>
+    
+    <main>
+        <section id="Home">
+            <div>
+                <h6>Привет меня зовут Джимбеев Алдар</h6>
+                <h1>Графический дизайнер</h1>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-behance fa-2x"></i></a>
+                    <a href="#"><i class="fab fa-dribbble fa-2x"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in fa-2x"></i></a>
+                    <a href="#"><i class="fab fa-instagram fa-2x"></i></a>
+                </div>
+                <div class="cta-buttons">
+                    <a href="#Contact_me">Нанять Меня</a>
+                    <a href="#">Скачать резюме</a>
+                </div>
+                <div class="stats">
+                    <div>
+                        <p>3+</p>
+                        <p>Опыта</p>
+                    </div>
+                    <div>
+                        <p>10+</p>
+                        <p>Проектов</p>
+                    </div>
+                    <div>
+                        <p>5+</p>
+                        <p>Счастливых Клиентов</p>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-image">
+                <img src="./img/me.png" alt="Алдар Джимбеев">
+            </div>
+        </section>
+
+        <section id="About_me">
+            <h3>Обо мне</h3>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="./img/me2.png" alt="Алдар Джимбеев">
+                </div>
+                <div class="about-text">
+                    <p>
+                        Здравствуйте, меня зовут Алдар, я профессиональный графический дизайнер, выполняю работы с 2022 года. 
+                        В коллекцию моего умения входит несколько категории контента:
+                    </p>
+                   <ul class="services-list">
+                        <li>Растровая/Векторная графика</li>
+                        <li>Создание фирменного стиля</li>
+                        <li>Разработка логобуков</li>
+                        <li>Разработка брендбуков</li>
+                        <li>Разработка карточек товара</li>
+                        <li>Разработка дизайн макетов сайта</li>
+                        <li>Разработка фирменных стикеров</li>
+                        <li>Воссоздание бренда с нуля</li>
+                        <li>Онлайн консультации по работе</li>
+                        <li>Бесплатный обед и ужин за мой счет</li>
+                    </ul>
+                    <p>
+                        Мой подход сочетает в себе глубокое понимание пользовательского опыта, трендов современного дизайна и технических возможностей реализации. Я постоянно совершенствую свои навыки и слежу за новыми тенденциями в области дизайна.
+                    </p>
+                    <button>Скачать резюме</button>
+                </div>
+            </div>
+            <div class="skills">
+                <div class="skill-item">
+                    <i class="fas fa-pencil-alt"></i>
+                    <p>UI Дизайн</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-user-friends"></i>
+                    <p>UX Исследования</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <p>Мобильный Дизайн</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-desktop"></i>
+                    <p>Веб Дизайн</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-paint-brush"></i>
+                    <p>Графический Дизайн</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-desktop"></i>
+                    <p>Разработка игровых спрайтов</p>
+                  
+                </div>
+            </div>
+        </section>
+        
+        <section id="Portfolio">
+  <h3>Портфолио</h3>
+  <div class="slider-container">
+    <div class="slider">
+      <!-- Слайды будут добавлены через JS -->
+    </div>
+    <button class="slider-btn prev">&#10094;</button>
+    <button class="slider-btn next">&#10095;</button>
+    <div class="slider-dots"></div>
+  </div>
+</section>
+
+    <div id="myModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="img01">
+    </div>
+        
+        <section id="Contact_me">
+            <h3>Контакт со мной</h3>
+            <div class="contact-container">
+                
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="email" placeholder="Ваш email" required>
+                        <textarea placeholder="Ваше сообщение" required></textarea>
+                        <button type="submit">Отправить сообщение</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="copyright">
+            <p>© 2024-2027 Алдар. Все права защищены.</p>
+            <p> На разработку сайта заняло 2 дня по времени. Использованыее нейронки https://chat.deepseek.com/ и ChatGPT</p>
+        </div>
+    </footer>
+    
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const images = [
+        "./img/photo_2025-09-14_15-12-25.jpg",
+        "./img/photo_2025-09-14_15-12-26 (2).jpg",
+        "./img/photo_2025-09-14_15-12-26 (3).jpg",
+        "./img/photo_2025-09-14_15-12-26 (4).jpg",
+        "./img/photo_2025-09-14_15-12-26.jpg",
+        "./img/photo_2025-09-14_15-15-22.jpg",
+        "./img/photo_2025-09-14_15-15-31.jpg",
+        "./img/2.jpg",
+        "./img/3.jpg",
+        "./img/photo_2025-09-14_16-14-16.jpg"
+    ];
+
+    const slider = document.querySelector(".slider");
+    const dotsContainer = document.querySelector(".slider-dots");
+
+    let currentIndex = 0;
+
+    // Добавляем слайды
+    images.forEach((src, index) => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `Слайд ${index + 1}`;
+        slider.appendChild(img);
+
+        const dot = document.createElement("button");
+        if (index === 0) dot.classList.add("active");
+        dot.addEventListener("click", () => goToSlide(index));
+        dotsContainer.appendChild(dot);
+    });
+
+    const slides = document.querySelectorAll(".slider img");
+    const dots = document.querySelectorAll(".slider-dots button");
+
+    function updateSlider() {
+        slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+        dots.forEach(dot => dot.classList.remove("active"));
+        dots[currentIndex].classList.add("active");
+    }
+
+    function goToSlide(index) {
+        currentIndex = index;
+        updateSlider();
+    }
+
+    document.querySelector(".prev").addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        updateSlider();
+    });
+
+    document.querySelector(".next").addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateSlider();
+    });
+
+    // Автопрокрутка
+    let autoplay = setInterval(() => {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateSlider();
+    }, 4000);
+
+    // Остановка автопрокрутки при наведении
+    slider.addEventListener("mouseenter", () => clearInterval(autoplay));
+    slider.addEventListener("mouseleave", () => {
+        autoplay = setInterval(() => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateSlider();
+        }, 4000);
+    });
+});
+</script>
+
+</body>
+</html>

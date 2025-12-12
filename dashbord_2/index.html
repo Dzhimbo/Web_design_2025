@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дашборд</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Мой Дашборд</h1>
+        <div class="header-controls">
+            <button id="addWidgetBtn" class="btn-primary">+ Добавить виджет</button>
+            <button id="exportBtn" class="btn-secondary">Экспорт</button>
+            <button id="importBtn" class="btn-secondary">Импорт</button>
+            <input type="file" id="importFile" accept=".json" style="display: none;">
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Модальное окно добавления виджетов -->
+        <div id="widgetModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Добавить виджет</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="widget-options">
+                        <div class="widget-option" data-type="weather">
+                            <h3>Погода</h3>
+                            <p>Текущая погода в выбранном городе</p>
+                        </div>
+                        <div class="widget-option" data-type="currency">
+                            <h3>Курсы валют</h3>
+                            <p>Актуальные курсы валют ЦБ РФ</p>
+                        </div>
+                        <div class="widget-option" data-type="quote">
+                            <h3>Случайная цитата</h3>
+                            <p>Интересные цитаты и факты</p>
+                        </div>
+                        <div class="widget-option" data-type="timer">
+                            <h3>Таймер</h3>
+                            <p>Таймер для работы и отдыха</p>
+                        </div>
+                        <div class="widget-option" data-type="notes">
+                            <h3>Заметки</h3>
+                            <p>Создание и управление заметками</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Контейнер дашборда -->
+        <div id="dashboard" class="dashboard">
+            <!-- Виджеты будут добавляться сюда -->
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

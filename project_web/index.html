@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Барбершоп Blade | Запись онлайн</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        window.firebaseImports = { initializeApp, getFirestore, collection, addDoc, query, where, getDocs };
+    </script>
+</head>
+<body>
+
+    <header> <div class="container header-content">
+            <a href="#top" class="logo" style="text-decoration: none;">BLADE</a>
+            <nav>
+                <a href="#services">Услуги</a>
+                <a href="#masters">Мастера</a>
+                <a href="#booking">Записаться</a>
+                <a href="#reviews">Отзывы</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="top">
+        <div class="container">
+            <h1>Твой стиль — твоя визитка</h1>
+            <p>Стрижём ровно, бреем гладко. Запишись онлайн за 1 минуту.</p>
+            <a href="#booking" class="btn">Забронировать время</a>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Прайс-лист</h2>
+            <div class="cards-wrapper">
+                <div class="card">
+                    <h3>Мужская стрижка</h3>
+                    <p class="price">1500 ₽</p>
+                    <p class="desc">Мытьё, стрижка, укладка премиум-средствами.</p>
+                </div>
+                <div class="card">
+                    <h3>Оформление бороды</h3>
+                    <p class="price">800 ₽</p>
+                    <p class="desc">Распаривание, бритва, чёткие контуры.</p>
+                </div>
+                <div class="card">
+                    <h3>Стрижка машинкой</h3>
+                    <p class="price">900 ₽</p>
+                    <p class="desc">Одна или две насадки. Быстро и спортивно.</p>
+                </div>
+                <div class="card">
+                    <h3>Отец + Сын</h3>
+                    <p class="price">2500 ₽</p>
+                    <p class="desc">Семейная традиция. Стрижём обоих со скидкой.</p>
+                </div>
+                <div class="card">
+                    <h3>Камуфляж седины</h3>
+                    <p class="price">1200 ₽</p>
+                    <p class="desc">Мягкое тонирование головы или бороды.</p>
+                </div>
+                <div class="card">
+                    <h3>Королевское бритьё</h3>
+                    <p class="price">1800 ₽</p>
+                    <p class="desc">Опасная бритва, горячее полотенце, массаж.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="masters" class="masters">
+        <div class="container">
+            <h2>Команда профессионалов</h2>
+            <div class="masters-grid">
+                <div class="master-card">
+                    <div class="photo" style="background-image: url('https://i.pinimg.com/originals/53/bc/9e/53bc9ea63fa392a564e061386dffe0f3.jpg');" role="img" aria-label="Барбер Алексей"></div>
+                    <h4>Алексей "Бритва"</h4>
+                    <p>Топ-барбер. Стаж 7 лет</p>
+                </div>
+                <div class="master-card">
+                    <div class="photo" style="background-image: url('https://sravni-news-prod.storage.yandexcloud.net/uploads/2021/12/128044-tw0i438fqjyhbg9m56rn.jpg');" role="img" aria-label="Барбер Дмитрий"></div>
+                    <h4>Дмитрий "Фейд"</h4>
+                    <p>Мастер мужских стрижек</p>
+                </div>
+                <div class="master-card">
+                    <div class="photo" style="background-image: url('https://salon-hair.ru/assets/images/trash/skolko_mozhet_zarabatyvat_vladelets_barbershopa-2100x1200.jpeg');" role="img" aria-label="Барбер Сергей"></div>
+                    <h4>Сергей Борода</h4>
+                    <p>Специалист по опасному бритью</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+        <div class="container">
+            <h2>Запись на стрижку</h2>
+            <form id="bookingForm" class="form-box">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" placeholder="Иван" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" placeholder="+7 (999) 000-00-00" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Выберите услуги:</label>
+                    <div class="checkbox-wrapper">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" value="1500" data-name="Мужская стрижка">
+                            <span>Мужская стрижка — 1500 ₽</span>
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" value="800" data-name="Борода">
+                            <span>Оформление бороды — 800 ₽</span>
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" value="900" data-name="Машинка">
+                            <span>Стрижка машинкой — 900 ₽</span>
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" value="1200" data-name="Камуфляж">
+                            <span>Камуфляж седины — 1200 ₽</span>
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" value="1800" data-name="Бритье">
+                            <span>Королевское бритьё — 1800 ₽</span>
+                        </label>
+                    </div>
+                </div>
+
+                <p class="dynamic-price">Итого: <span id="totalPrice">0</span> ₽</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Дата</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Время</label>
+                        <select id="time">
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="13:00">13:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:00">17:00</option>
+                            <option value="18:00">18:00</option>
+                            <option value="19:00">19:00</option>
+                            <option value="20:00">20:00</option>
+                            <option value="21:00">21:00</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn submit-btn">Записаться</button>
+            </form>
+        </div>
+    </section>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Успешно!</h3>
+            <p>Вы записаны. Ждем вас <span id="modalDate"></span> в <span id="modalTime"></span>.</p>
+            <button id="closeModal" class="btn">Отлично</button>
+        </div>
+    </div>
+
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2>Что говорят клиенты</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Лучшее место в городе. Мастер Алексей сделал именно так, как я просил. Атмосфера пушка."</p>
+                    <span class="author">— Артём В.</span>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Хожу сюда с сыном. Удобно, что можно записаться сразу к двоим мастерам. Кофе вкусный!"</p>
+                    <span class="author">— Михаил К.</span>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★☆</div>
+                    <p>"Стригут отлично, но записываться надо заранее, мест вечно нет. Это показатель качества."</p>
+                    <span class="author">— Денис</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Barbershop BLADE. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
